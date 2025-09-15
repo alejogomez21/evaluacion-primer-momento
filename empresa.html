@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAT_TATTOO - Estudio de Tatuajes</title>
+    <style>
+        /* Estilos CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&display=swap');
+
+        :root {
+            --color-principal: #1a1a1a;
+            --color-secundario: #f0f0f0;
+            --color-acento: #ff4747; /* Un tono rojizo para acentuar */
+            --color-texto-claro: #ffffff;
+            --color-texto-oscuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-principal);
+            color: var(--color-texto-claro);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Encabezado y Navegación --- */
+        header {
+            background-color: var(--color-principal);
+            border-bottom: 2px solid var(--color-acento);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img{
+            width: 150px;
+        }
+
+        .menu-toggle {
+            display: none; /* Oculta el botón por defecto en escritorio */
+            font-size: 2rem;
+            cursor: pointer;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-texto-claro);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- Hero Section --- */
+        #inicio {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1920x1080/000000/FFFFFF?text=Hero+Image+Tattoo');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--color-texto-claro);
+        }
+
+        .hero-content {
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Secciones Generales --- */
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: var(--color-acento);
+            border-bottom: 2px solid var(--color-acento);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Sección Empresa (Historia) --- */
+        #empresa .historia-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .historia-table .historia-img {
+            text-align: center;
+        }
+
+        .historia-table .historia-img img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .historia-table .historia-text {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* --- Sección Servicios (Productos) --- */
+        #servicios .servicios-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background-color: #222;
+            border: 2px solid var(--color-acento);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .servicio-card img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .servicio-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-acento);
+        }
+
+        .servicio-card p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        /* --- Sección Galería --- */
+        #galeria .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Sección Contacto --- */
+        #contacto .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #555;
+            color: var(--color-texto-claro);
+            border-radius: 5px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid var(--color-acento);
+            margin-top: 40px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav{
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                gap: 1rem;
+                text-align: center;
+                background-color: var(--color-principal);
+                z-index: 1001;
+            }
+            .nav-links.active{
+                display: flex;
+            }
+            .menu-toggle{
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            #empresa .historia-table {
+                grid-template-columns: 1fr;
+            }
+
+            #servicios .servicios-table,
+            #galeria .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo img{
+                width: 150px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#inicio" class="logo"><img src="img/Logotipoblanco.png" alt="logo de la tienda de tatuajes"></a>
+                <span class="menu-toggle">☰</span>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="empresa.html">Empresa</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección 2: Historia de la Empresa -->
+        <section id="empresa">
+            <div class="container">
+                <h2 class="section-title">Nuestra Historia</h2>
+                <div class="historia-table">
+                    <div class="historia-img">
+                        <img src="img/img_historia.png" alt="Foto del estudio de tatuajes">
+                    </div>
+                    <div class="historia-text">
+                        <p>
+                            MAT_TATTOO nació de una pasión por el arte corporal y el deseo de crear un espacio donde los clientes se sientan cómodos y seguros. Fundada por un grupo de artistas talentosos, nuestra misión es transformar las ideas de nuestros clientes en tatuajes únicos y significativos que perduren toda la vida.
+                        </p>
+                        <p>
+                            Desde nuestros inicios, nos hemos enfocado en la calidad, la higiene y la atención al detalle. Cada tatuaje que hacemos es una colaboración entre el artista y el cliente, asegurando que el resultado final supere las expectativas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section>
+             <div class="container">
+                <h2 class="section-title">Nuestra Misión</h2>
+                <div class="historia-table">
+                    <div class="historia-text">
+                        <p>
+                            Nuestra misión es transformar la visión de cada cliente en una obra de arte duradera, manteniendo los más altos estándares de higiene y profesionalismo. Buscamos crear un ambiente seguro y acogedor donde la creatividad, la individualidad y la autoexpresión sean celebradas en cada trazo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section>
+            <div class="container">
+                <h2 class="section-title">Nuestra Visión</h2>
+                <div class="historia-table">
+                    <div class="historia-text">
+                        <p>
+                            Nuestra visión es ser reconocidos como el estudio de tatuajes líder, no solo por la calidad artística y la seguridad, sino por ser pioneros en la industria, elevando el arte del tatuaje a una forma de expresión respetada y valorada universalmente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section>
+            <div class="container">
+                <h2 class="section-title">Nuestros Valores</h2>
+                <ol>
+                    <li>
+                        <h3>Integridad</h3>
+                        <p>Actuamos con honestidad y transparencia en cada paso del proceso, desde la consulta inicial hasta el cuidado posterior. Nos comprometemos a mantener los más altos estándares éticos, asegurando que cada tatuaje se realice con el máximo respeto por el cliente y el arte.</p>
+                    </li>
+                    <li>
+                        <h3>Creatividad</h3>
+                        <p>Valoramos la originalidad y la expresión artística por encima de todo. Alentamos tanto a nuestros artistas como a nuestros clientes a explorar ideas únicas, empujando los límites del diseño para crear piezas que sean verdaderamente personales y extraordinarias.</p>
+                    </li>
+                    <li>
+                        <h3>Seguridad</h3>
+                        <p>La salud y el bienestar de nuestros clientes son nuestra máxima prioridad. Mantenemos un entorno de trabajo impecablemente limpio y utilizamos equipos y materiales de la más alta calidad, siguiendo estrictos protocolos de higiene para garantizar una experiencia segura y confiable.</p>
+                    </li>
+                    <li>
+                        <h3>Respeto</h3>
+                        <p>Honramos las historias y la individualidad de cada persona. Tratamos a todos los clientes y a los miembros del equipo con dignidad, escucha y comprensión, creando un ambiente inclusivo y acogedor donde cada voz es valorada.</p>
+                    </li>
+                </ul>
+        </section>
+        <hr>
+        <section id="servicios">
+        <div class="container">
+                <h2 class="section-title">Nuestro Equipo</h2>
+                <div class="servicios-table">
+                    <div class="servicio-card">
+                        <img src="img/tatuador2.png" alt="Tatuaje Realista">
+                        <h3>Mateo - Fundador y Artista Principal</h3>
+                        <p>Mateo es el corazón de este estudio. Especialista en realismo y blackwork, transforma visiones en obras de arte duraderas con una precisión inigualable.</p>
+                    </div>
+
+                    <div class="servicio-card">
+                        <img src="img/tatuadora.png" alt="Tatuaje Tradicional">
+                        <h3>Valentina - Experta en Fine Line y Floral</h3>
+                        <p>Valentina es la maestra del detalle. Con un talento especial para el fine line y diseños florales, crea tatuajes minimalistas y elegantes que son pura delicadeza.</p>
+                    </div>
+                    
+                    <div class="servicio-card">
+                        <img src="img/tatuador1.png" alt="Tatuaje Blackwork">
+                        <h3>Carlos - Especialista en Tatuajes Tradicionales y Neo Tradicional</h3>
+                        <p>Para los amantes del color y la tradición, Carlos es la elección. Sus vibrantes tatuajes tradicionales y neo tradicionales son una explosión de estilo, con líneas fuertes y colores audaces.</p>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2025 MAT_TATTOO. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const links = navLinks.querySelectorAll('a');
+
+        // 1. Funcionalidad del botón de hamburguesa (abrir y cerrar)
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Funcionalidad para cerrar el menú al hacer clic en un enlace
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAT_TATTOO - Estudio de Tatuajes</title>
+    <style>
+        /* Estilos CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&display=swap');
+
+        :root {
+            --color-principal: #1a1a1a;
+            --color-secundario: #f0f0f0;
+            --color-acento: #ff4747; /* Un tono rojizo para acentuar */
+            --color-texto-claro: #ffffff;
+            --color-texto-oscuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-principal);
+            color: var(--color-texto-claro);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Encabezado y Navegación --- */
+        header {
+            background-color: var(--color-principal);
+            border-bottom: 2px solid var(--color-acento);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img{
+            width: 150px;
+        }
+
+        .menu-toggle {
+            display: none; /* Oculta el botón por defecto en escritorio */
+            font-size: 2rem;
+            cursor: pointer;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-texto-claro);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- Hero Section --- */
+        #inicio {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1920x1080/000000/FFFFFF?text=Hero+Image+Tattoo');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--color-texto-claro);
+        }
+
+        .hero-content {
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Secciones Generales --- */
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: var(--color-acento);
+            border-bottom: 2px solid var(--color-acento);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Sección Empresa (Historia) --- */
+        #empresa .historia-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .historia-table .historia-img {
+            text-align: center;
+        }
+
+        .historia-table .historia-img img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .historia-table .historia-text {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* --- Sección Servicios (Productos) --- */
+        #servicios .servicios-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background-color: #222;
+            border: 2px solid var(--color-acento);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .servicio-card img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .servicio-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-acento);
+        }
+
+        .servicio-card p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        /* --- Sección Galería --- */
+        #galeria .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Sección Contacto --- */
+        #contacto .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .ubi_contacto{
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #555;
+            color: var(--color-texto-claro);
+            border-radius: 5px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid var(--color-acento);
+            margin-top: 40px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav{
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                gap: 1rem;
+                text-align: center;
+                background-color: var(--color-principal);
+                z-index: 1001;
+            }
+            .nav-links.active{
+                display: flex;
+            }
+            .menu-toggle{
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            #empresa .historia-table {
+                grid-template-columns: 1fr;
+            }
+
+            #servicios .servicios-table,
+            #galeria .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo img{
+                width: 150px;
+            }
+        }
+        .social-icons-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .social-icons-container a {
+        transition: transform 0.3s ease;
+    }
+
+    .social-icons-container a:hover {
+        transform: scale(1.1);
+    }
+
+    .social-icons-container img {
+        border-radius: 50%;
+        border: 2px solid var(--color-acento);
+    }
+
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#inicio" class="logo"><img src="img/Logotipoblanco.png" alt="logo de la tienda de tatuajes"></a>
+                <span class="menu-toggle">☰</span>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="empresa.html">Empresa</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="contacto">
+            <div class="container">
+                <h2 class="section-title">Contáctanos</h2>
+                <form action="#" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+        <hr>
+        <section id="contacto">
+            <div class="container">
+                <h2 class="section-title">Como llegar?</h2>
+                <div class="ubi_contacto">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6724752425253!2d-75.33855062595623!3d6.174584927121595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e46a026add7e415%3A0x1d102bbdb980adeb!2sParque%20Carolina!5e0!3m2!1ses!2sco!4v1757186668164!5m2!1ses!2sco" width="500" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                    
+                </div>
+            </div>
+        </section>
+        <hr>
+         <section id="redes-sociales" class="page-section">
+    <div class="container">
+        <h2 class="section-title">Nuestras Redes Sociales</h2>
+        <div class="social-icons-container">
+            <a href="https://www.instagram.com/alejogomez_27/#" target="_blank" aria-label="Instagram">
+                <img src="img/instagram.png" alt="Icono de Instagram" width="100px">
+            </a>
+            <a href="https://www.tiktok.com/@tu-usuario" target="_blank" aria-label="TikTok">
+                <img src="img/tiktok.png" alt="Icono de TikTok" width="100px">
+            </a>
+            <a href="https://www.facebook.com/tu-usuario" target="_blank" aria-label="Facebook">
+                <img src="img/facebook.png" alt="Icono de Facebook" width="100px">
+            </a>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2025 MAT_TATTOO. Todos los derechos reservados.</p>
+    </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const links = navLinks.querySelectorAll('a');
+
+        // 1. Funcionalidad del botón de hamburguesa (abrir y cerrar)
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Funcionalidad para cerrar el menú al hacer clic en un enlace
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

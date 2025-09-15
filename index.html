@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAT_TATTOO - Estudio de Tatuajes</title>
+    <style>
+        /* Estilos CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&display=swap');
+
+        :root {
+            --color-principal: #1a1a1a;
+            --color-secundario: #f0f0f0;
+            --color-acento: #ff4747; /* Un tono rojizo para acentuar */
+            --color-texto-claro: #ffffff;
+            --color-texto-oscuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-principal);
+            color: var(--color-texto-claro);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            margin: auto;
+            padding: 10px;
+        }
+
+        /* --- Encabezado y Navegación --- */
+        header {
+            background-color: var(--color-principal);
+            border-bottom: 2px solid var(--color-acento);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 150px;
+        
+        }
+        .menu-toggle {
+            display: none; /* Oculta el botón por defecto en escritorio */
+            font-size: 2rem;
+            cursor: pointer;
+            position: relative;
+            z-index: 1002;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-texto-claro);
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- Hero Section --- */
+       
+        .hero-content{
+            background-image: url("img/banner.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background: cover;
+            width: 100%;
+            height: 75vh;
+            display: flex; /* Mantiene el contenido centrado */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content p {
+            background-color: #cccccc79;
+            font-family:fantasy;
+            color: #080808;
+            font-size: 2.7rem;
+            padding: 8px;
+            margin-bottom: 20px;
+            margin-top: 50px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Secciones Generales --- */
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: var(--color-acento);
+            border-bottom: 2px solid var(--color-acento);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        section {
+            padding: 30px 0;
+        }
+
+        /* --- Sección Empresa (Historia) --- */
+        #empresa .historia-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .historia-table .historia-img {
+            text-align: center;
+        }
+
+        .historia-table .historia-img img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .historia-table .historia-text {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* --- Sección Servicios (Productos) --- */
+        #servicios .servicios-table {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .servicio-card {
+            background-color: #222;
+            border: 2px solid var(--color-acento);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .servicio-card img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .servicio-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-acento);
+        }
+
+        .servicio-card p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        /* --- Sección Galería --- */
+        #galeria .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Sección Contacto --- */
+        #contacto .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #555;
+            color: var(--color-texto-claro);
+            border-radius: 5px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-acento);
+            color: var(--color-texto-claro);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid var(--color-acento);
+            margin-top: 40px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav{
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                gap: 1rem;
+                text-align: center;
+                background-color: var(--color-principal);
+                z-index: 1001;
+            }
+            .nav-links.active{
+                display: flex;
+            }
+            .menu-toggle{
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+                margin-top: 50px;
+            }
+
+            #empresa .historia-table {
+                grid-template-columns: 1fr;
+            }
+
+            #servicios .servicios-table,
+            #galeria .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo img{
+                width: 150px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#inicio" class="logo"><img src="img/Logotipoblanco.png" alt="logo de la tienda de tatuajes"></a>
+                <span class="menu-toggle">☰</span>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="empresa.html">Empresa</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- Sección 1: Hero -->
+        <section id="inicio">
+            <div class="hero-content">
+                <p>Donde la creatividad y la técnica se unen para crear tu próxima obra maestra.</p>
+                <a href="contacto.html" class="btn">Agenda tu cita</a>
+            </div>
+        </section>
+        <hr>
+        <!-- Sección 2: Historia de la Empresa -->
+        <section id="empresa">
+            <div class="container">
+                <h2 class="section-title">Nuestra Historia</h2>
+                <div class="historia-table">
+                    <div class="historia-img">
+                        <img src="img/img_historia.png" alt="Foto del estudio de tatuajes">
+                    </div>
+                    <div class="historia-text">
+                        <p>
+                            MAT_TATTOO nació de una pasión por el arte corporal y el deseo de crear un espacio donde los clientes se sientan cómodos y seguros. Fundada por un grupo de artistas talentosos, nuestra misión es transformar las ideas de nuestros clientes en tatuajes únicos y significativos que perduren toda la vida.
+                        </p>
+                        <p>
+                            Desde nuestros inicios, nos hemos enfocado en la calidad, la higiene y la atención al detalle. Cada tatuaje que hacemos es una colaboración entre el artista y el cliente, asegurando que el resultado final supere las expectativas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <!-- Sección 3: Servicios (Productos) -->
+        <section id="servicios">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="servicios-table">
+                    <!-- Producto 1 -->
+                    <div class="servicio-card">
+                        <img src="img/serv1.png" alt="Tatuaje Realista">
+                        <h3>Tatuaje Realista</h3>
+                        <p>Especializados en retratos y diseños hiperrealistas que capturan cada detalle con precisión.</p>
+                        <a href="https://wa.me/3125967179?text=Hola%2C%20me%20interesa%20un%20tatuaje%20realista." target="_blank" class="btn">Comprar en WhatsApp</a>
+                    </div>
+                    <!-- Producto 2 -->
+                    <div class="servicio-card">
+                        <img src="img/serv2.png" alt="Tatuaje Tradicional">
+                        <h3>Tatuaje Tradicional</h3>
+                        <p>Diseños audaces con líneas gruesas y colores vibrantes, siguiendo el estilo de la vieja escuela.</p>
+                        <a href="https://wa.me/3125967179?text=Hola%2C%20me%20interesa%20un%20tatuaje%20tradicional." target="_blank" class="btn">Comprar en WhatsApp</a>
+                    </div>
+                    <!-- Producto 3 -->
+                    <div class="servicio-card">
+                        <img src="img/serv3.png" alt="Tatuaje Blackwork">
+                        <h3>Tatuaje Blackwork</h3>
+                        <p>Arte en blanco y negro, con patrones, geometrías y diseños oscuros para un estilo imponente.</p>
+                        <a href="https://wa.me/3125967179?text=Hola%2C%20me%20interesa%20un%20tatuaje%20blackwork." target="_blank" class="btn">Comprar en WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <!-- Sección 4: Galería -->
+        <section id="galeria">
+            <div class="container">
+                <h2 class="section-title">Nuestra Galería</h2>
+                <div class="galeria-grid">
+                    <div class="galeria-item"><img src="img/6.png" alt="Tatuaje 1"></div>
+                    <div class="galeria-item"><img src="img/5.png" alt="Tatuaje 2"></div>
+                    <div class="galeria-item"><img src="img/2.png" alt="Tatuaje 3"></div>
+                    <div class="galeria-item"><img src="img/1.png" alt="Tatuaje 4"></div>
+                    <div class="galeria-item"><img src="img/3.png" alt="Tatuaje 5"></div>
+                    <div class="galeria-item"><img src="img/6.png" alt="Tatuaje 6"></div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <!-- Sección 5: Contacto -->
+        <section id="contacto">
+            <div class="container">
+                <h2 class="section-title">Contáctanos</h2>
+                <form action="#" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2025 MAT_TATTOO. Todos los derechos reservados.</p>
+    </footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const links = navLinks.querySelectorAll('a');
+
+        // 1. Funcionalidad del botón de hamburguesa (abrir y cerrar)
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Funcionalidad para cerrar el menú al hacer clic en un enlace
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>
